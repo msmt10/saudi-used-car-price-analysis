@@ -1,7 +1,5 @@
 from pathlib import Path
-
 import pandas as pd
-
 
 def load_data(filename):
     path = Path(filename)
@@ -124,6 +122,45 @@ class RegionComparison(AnalysisTask):
         ) * 100
 
         return summary
+
+class TrimComparison(AnalysisTask):
+    def __init__(self):
+        super().__init__("Trim asking-price comparison")
+
+    def matched_prices(self, data):
+        data = data.copy()
+        bands = [0, 50_000, 100_000, 150_000, 200_000, 300_000, 1_000_000]
+        data["Mileage_Band"] = pd.cut(
+            data["Mileage"], bins=bands, include_lowest=True
+        )
+
+        band_prices = (
+            data
+            .groupby(["Make", "Type", "Year", "Mileage_Band", "Options"], observed=True)["Price"]
+            .median()
+            .unstack()
+        )
+
+        has_standard = band_prices["Standard"].notna()
+        has_higher = band_prices["Full"].notna() | band_prices["Semi Full"].notna()
+
+        return band_prices[has_standard & has_higher]
+
+    def run(self, data):
+        matched = self.matched_prices(data)
+
+        full_gap = ((matched["Full"] - matched["Standard"]) / matched["Standard"] * 100)
+        semi_gap = ((matched["Semi Full"] - matched["Standard"]) / matched["Standard"] * 100)
+
+        return pd.DataFrame(
+            {
+                "Median_Percent_From_Standard": [semi_gap.median(), full_gap.median()],
+                "Matched_Groups": [semi_gap.count(), full_gap.count()],
+            },
+            index=["Semi Full", "Full"],
+        ) 
+
+
 
 def add_derived(cars):
     cars = cars.copy()
