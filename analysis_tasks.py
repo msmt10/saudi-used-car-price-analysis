@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+import numpy as np
 
 def load_data(filename):
     path = Path(filename)
@@ -175,3 +176,11 @@ def add_derived(cars):
     cars["Price_Ratio"] = cars["Price"] / matched_median
 
     return cars
+
+def model_r_squared(features, y):
+
+    X = np.column_stack([np.ones(len(y)), features])
+    coefficients, *_ = np.linalg.lstsq(X, y, rcond=None)
+    predicted = X @ coefficients
+    
+    return 1 - ((y - predicted) ** 2).sum() / ((y - y.mean()) ** 2).sum()
