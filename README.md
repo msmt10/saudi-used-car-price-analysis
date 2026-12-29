@@ -16,6 +16,16 @@ visualization.
 - How do asking prices for similar cars differ across Saudi regions?
 - How much more do Semi Full and Full trims ask than Standard for similar cars?
 
+
+## Key Findings
+
+- **Main question:** Engine size was the single attribute most strongly associated with asking price. Age and mileage together had an even stronger link. The full model explained about 73% of the differences in log price.
+- **Regions:** After matching on make, model, year and mileage, typical prices differed little from Riyadh (0% to 1.4%).
+- **Trims:** For similar cars, Full typically asked about 17% more than Standard, and Semi Full about 4% more.
+
+These are associations in 2021 asking prices, not causes or final sale prices.
+
+
 ## Project Objectives
 
 - Clean and preprocess real-world automotive data.
@@ -55,11 +65,11 @@ The data is not included in this repository.
 
 ## Project Status
 
-In development.
+Complete.
 
 - [x] Data cleaning
-- [x] Region comparison (first version)
+- [x] Region comparison
 - [x] Trim comparison
-- [ ] Region check against Riyadh
-- [ ] Correlation heatmap
-- [ ] Regression for the main question
+- [x] Region check against Riyadh
+- [x] Correlation heatmap
+- [x] Regression for the main question
