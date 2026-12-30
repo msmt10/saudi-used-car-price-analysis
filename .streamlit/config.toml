@@ -1,0 +1,17 @@
+# Colors for the whole dashboard. Change them here, not in app.py.
+[theme]
+base = "dark"
+primaryColor = "#338CED"
+backgroundColor = "#071426"
+secondaryBackgroundColor = "#0E2340"
+textColor = "#EAF1FA"
+borderColor = "#1E3A5F"
+baseRadius = "10px"
+metricValueFontSize = "1.9rem"
+headingFontSizes = ["2rem", "1.5rem", "1.15rem"]
+
+[theme.sidebar]
+primaryColor = "#8CC8FF"
+backgroundColor = "#0B3470"
+secondaryBackgroundColor = "#071F45"
+borderColor = "#2C5C9E"
