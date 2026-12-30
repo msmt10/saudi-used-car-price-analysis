@@ -49,10 +49,28 @@ The data is not included in this repository.
 3. Install the libraries: `pip install pandas numpy matplotlib seaborn jupyter`
 4. Open `Analysis.ipynb` and run all cells.
 
+## Dashboard
+
+An interactive Streamlit dashboard for exploring prices by make, region, trim and year.
+
+![Dashboard showing Toyota prices](dashboard_toyota.png)
+
+To run it, put the CSV in the same folder as `app.py`, then:
+
+```
+pip install streamlit
+streamlit run app.py
+```
+
+The dashboard corrects two mistranslated Toyota model names: Furniture is Fortuner, and Ciocca is Sequoia.
+
 ## Project Files
 
 - `Analysis.ipynb`: the analysis, charts, and conclusions.
-- `analysis_tasks.py`: the functions and classes used by the notebook.
+- `analysis_tasks.py`: the functions and classes used by the notebook and the dashboard.
+- `app.py`: the Streamlit dashboard.
+- `saudi_outline.json`: the map outline used by the dashboard.
+- `.streamlit/config.toml`: the dashboard colors.
 
 ## Tools & Technologies
 
@@ -62,6 +80,7 @@ The data is not included in this repository.
 - Matplotlib
 - Seaborn
 - Jupyter Notebook
+- Streamlit
 
 ## Project Status
 
